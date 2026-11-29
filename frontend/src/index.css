@@ -1659,6 +1659,181 @@ pre {
   text-align: center;
 }
 
+.star-card:hover {
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.star-icon {
+  background: rgba(245, 158, 11, 0.12) !important;
+  color: #f59e0b !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+
+.star-icon svg {
+  fill: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Star Banner (Subtle & Non-invasive) & Settings Star Link
+   -------------------------------------------------------------------------- */
+.star-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--hairline-strong);
+  border-left: 3px solid #f59e0b;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  transition: opacity 200ms var(--ease-standard), transform 200ms var(--ease-standard);
+}
+
+.star-banner-closing {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+.star-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.star-banner-icon {
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.star-banner-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.star-banner-text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.star-banner-text strong {
+  color: var(--text-primary);
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.star-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.star-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 5px;
+  text-decoration: none;
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  transition: all 140ms var(--ease-standard);
+  cursor: pointer;
+}
+
+.star-banner-btn:hover {
+  background: #f59e0b;
+  color: #0b0b0c !important;
+  border-color: #f59e0b;
+}
+
+.star-banner-btn svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.star-banner-btn svg:first-child {
+  fill: currentColor;
+  stroke: none;
+}
+
+.star-banner-btn svg:last-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+.star-banner-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 140ms var(--ease-standard);
+}
+
+.star-banner-close:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.star-banner-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.settings-footer-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.settings-star-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #f59e0b;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  transition: all 140ms var(--ease-standard);
+}
+
+.settings-star-link:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.settings-star-link svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
 /* --------------------------------------------------------------------------
    Mobile & Responsive
    -------------------------------------------------------------------------- */
@@ -1746,6 +1921,17 @@ pre {
 
   .settings-nav-item {
     white-space: nowrap;
+  }
+
+  .star-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .star-banner-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 

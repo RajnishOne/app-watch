@@ -53,6 +53,24 @@ export function DonateModal({ isOpen, onClose }) {
 
           <div className="donate-modal-options">
             <a
+              href="https://github.com/RajnishOne/app-watch"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="donate-modal-card star-card"
+            >
+              <div className="donate-modal-card-icon star-icon">
+                <Icons.StarFilled />
+              </div>
+              <div className="donate-modal-card-content">
+                <div className="donate-modal-card-title">Star on GitHub</div>
+                <div className="donate-modal-card-desc">Free — give a star to support App Watch</div>
+              </div>
+              <div className="donate-modal-card-arrow">
+                <Icons.ExternalLink />
+              </div>
+            </a>
+
+            <a
               href="https://ko-fi.com/rajnishone"
               target="_blank"
               rel="noopener noreferrer"

@@ -730,9 +730,21 @@ export function SettingsPage({ onCancel, message, showMessage, section = 'genera
                 </form>
 
                 {section === 'general' && (
-                  <div className="version-info">
-                    <span className="version-label">Version</span>
-                    <span className="version-value">{settings.version || '2.4.1'}</span>
+                  <div className="settings-footer-info">
+                    <div className="version-info">
+                      <span className="version-label">Version</span>
+                      <span className="version-value">{settings.version || '2.4.1'}</span>
+                    </div>
+                    <a
+                      href="https://github.com/RajnishOne/app-watch"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="settings-star-link"
+                      title="Star App Watch on GitHub"
+                    >
+                      <Icons.StarFilled />
+                      <span>Star on GitHub</span>
+                    </a>
                   </div>
                 )}
               </div>
