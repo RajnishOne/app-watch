@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Icons } from './Icons';
 
 export const STAR_PROMPT_STORAGE_KEY = 'app_watch_star_prompt_dismissed';
@@ -13,6 +13,7 @@ export function StarPrompt({ repoUrl = DEFAULT_REPO_URL }) {
     }
   });
   const [isClosing, setIsClosing] = useState(false);
+  const dismissTimerRef = useRef(null);
 
   useEffect(() => {
     window.__showStarPrompt = () => {
@@ -32,6 +33,9 @@ export function StarPrompt({ repoUrl = DEFAULT_REPO_URL }) {
     return () => {
       delete window.__showStarPrompt;
       delete window.__resetStarPrompt;
+      if (dismissTimerRef.current) {
+        clearTimeout(dismissTimerRef.current);
+      }
     };
   }, []);
 
@@ -42,9 +46,13 @@ export function StarPrompt({ repoUrl = DEFAULT_REPO_URL }) {
       // ignore
     }
     setIsClosing(true);
-    setTimeout(() => {
+    if (dismissTimerRef.current) {
+      clearTimeout(dismissTimerRef.current);
+    }
+    dismissTimerRef.current = setTimeout(() => {
       setIsDismissed(true);
       setIsClosing(false);
+      dismissTimerRef.current = null;
     }, 200);
   }, []);
 
