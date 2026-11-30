@@ -36,7 +36,7 @@ export function SettingsPage({ onCancel, message, showMessage, section = 'genera
     smtp_password: '',
     smtp_from: '',
     smtp_use_tls: true,
-    version: '2.4.1',
+    version: '2.5.0',
     api_key: '',
     message_format_version_header: '# v{version}',
     message_format_section_header: '## {section}',
@@ -733,7 +733,7 @@ export function SettingsPage({ onCancel, message, showMessage, section = 'genera
                   <div className="settings-footer-info">
                     <div className="version-info">
                       <span className="version-label">Version</span>
-                      <span className="version-value">{settings.version || '2.4.1'}</span>
+                      <span className="version-value">{settings.version || '2.5.0'}</span>
                     </div>
                     <a
                       href="https://github.com/RajnishOne/app-watch"
