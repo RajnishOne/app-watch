@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Icons } from '../components/Icons';
 import { checkApp, fetchSettings } from '../api';
 import { getHumanReadableError } from '../utils/errors';
+import { StarPrompt } from '../components/StarPrompt';
 
 export function DashboardPage({ apps, message, onAddApp, onEditApp, onDeleteApp, onCheckApp, onPostApp, checking, posting }) {
   const [notificationProfiles, setNotificationProfiles] = useState([]);
@@ -47,7 +48,9 @@ export function DashboardPage({ apps, message, onAddApp, onEditApp, onDeleteApp,
             </button>
           </div>
         ) : (
-          <div className="apps-grid">
+          <>
+            <StarPrompt />
+            <div className="apps-grid">
             {apps.map(app => (
               <AppCard
                 key={app.id}
@@ -62,6 +65,7 @@ export function DashboardPage({ apps, message, onAddApp, onEditApp, onDeleteApp,
               />
             ))}
           </div>
+          </>
         )}
       </div>
     </>
